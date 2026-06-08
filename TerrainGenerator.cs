@@ -27,12 +27,12 @@ namespace GreedyVoxel
 
             var noise = new FastNoiseLite();
             noise.Seed             = opts.Seed;
-            noise.NoiseType        = FastNoiseLite.NoiseType.Perlin;
+            noise.NoiseType        = FastNoiseLite.NoiseTypeEnum.Perlin;
             noise.Frequency        = scale;
             noise.FractalOctaves   = 5;
             noise.FractalGain      = 0.5f;
             noise.FractalLacunarity = 2.0f;
-            noise.FractalType      = FastNoiseLite.FractalType.Fbm;
+            noise.FractalType      = FastNoiseLite.FractalTypeEnum.Fbm;
 
             var vol = new VoxelVolume(opts.Size, opts.Height, opts.Size);
 

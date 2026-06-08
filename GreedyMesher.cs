@@ -156,7 +156,7 @@ namespace GreedyVoxel
 
             for (int qi = 0; qi < quads.Count; qi++)
             {
-                ref var q  = ref System.Runtime.CompilerServices.Unsafe.AsRef(quads[qi]);  // avoid struct copy
+                var q = quads[qi];
                 int vi = qi * 4;
                 int ii = qi * 6;
 
@@ -184,10 +184,10 @@ namespace GreedyVoxel
 
             var arrays = new Godot.Collections.Array();
             arrays.Resize((int)Mesh.ArrayType.Max);
-            arrays[(int)Mesh.ArrayType.Vertex] = new PackedVector3Array(verts);
-            arrays[(int)Mesh.ArrayType.Normal] = new PackedVector3Array(normals);
-            arrays[(int)Mesh.ArrayType.Color]  = new PackedColorArray(colors);
-            arrays[(int)Mesh.ArrayType.Index]  = new PackedInt32Array(indices);
+            arrays[(int)Mesh.ArrayType.Vertex] = verts;
+            arrays[(int)Mesh.ArrayType.Normal] = normals;
+            arrays[(int)Mesh.ArrayType.Color]  = colors;
+            arrays[(int)Mesh.ArrayType.Index]  = indices;
 
             var mesh = new ArrayMesh();
             mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
@@ -213,8 +213,8 @@ namespace GreedyVoxel
 
             // Winding: CCW from outside.
             return pos
-                ? new Quad { P0 = p0, P1 = p1, P2 = p2, P3 = p3, Normal = normal, Type = Math.Abs(c) }
-                : new Quad { P0 = p0, P1 = p3, P2 = p2, P3 = p1, Normal = normal, Type = Math.Abs(c) };
+                ? new Quad { P0 = p0, P1 = p3, P2 = p2, P3 = p1, Normal = normal, Type = Math.Abs(c) }
+                : new Quad { P0 = p0, P1 = p1, P2 = p2, P3 = p3, Normal = normal, Type = Math.Abs(c) };
         }
     }
 }
